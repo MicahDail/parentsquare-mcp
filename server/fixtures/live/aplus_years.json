@@ -1,0 +1,35 @@
+{
+ "40000001": {
+  "data": {
+   "attendancePlusSchoolYearList": [
+    {
+     "id": 1101,
+     "name": "2026 - 2027",
+     "active": true,
+     "startDate": "2026-08-12",
+     "endDate": "2027-05-26"
+    }
+   ]
+  }
+ },
+ "40000002": {
+  "data": {
+   "attendancePlusSchoolYearList": [
+    {
+     "id": 1101,
+     "name": "2026 - 2027",
+     "active": true,
+     "startDate": "2026-08-12",
+     "endDate": "2027-05-26"
+    },
+    {
+     "id": 1001,
+     "name": "2025 - 2026",
+     "active": false,
+     "startDate": "2025-08-13",
+     "endDate": "2026-05-27"
+    }
+   ]
+  }
+ }
+}

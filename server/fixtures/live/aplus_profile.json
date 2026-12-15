@@ -1,0 +1,52 @@
+{
+ "40000001": {
+  "data": {
+   "attendancePlusStudentProfile": {
+    "studentId": 40000001,
+    "studentName": "StudentA",
+    "externalId": "000001",
+    "grade": "Kindergarten",
+    "schoolId": 10001,
+    "schoolName": "EXAMPLE ELEMENTARY",
+    "daysEnrolled": 76,
+    "daysAbsent": 4,
+    "excusedAbsences": 4,
+    "unexcusedAbsences": 0,
+    "totalDaysTardy": 0,
+    "totalPeriodsTardy": 0,
+    "attendanceRate": 95,
+    "longestStreak": 32,
+    "mostMissedDaysOfWeek": [
+     "tuesday"
+    ],
+    "enrollmentStart": null,
+    "enrollmentEnd": null
+   }
+  }
+ },
+ "40000002": {
+  "data": {
+   "attendancePlusStudentProfile": {
+    "studentId": 40000002,
+    "studentName": "StudentB",
+    "externalId": "000002",
+    "grade": "5th Grade",
+    "schoolId": 10001,
+    "schoolName": "EXAMPLE ELEMENTARY",
+    "daysEnrolled": 76,
+    "daysAbsent": 1,
+    "excusedAbsences": 0,
+    "unexcusedAbsences": 1,
+    "totalDaysTardy": 2,
+    "totalPeriodsTardy": 2,
+    "attendanceRate": 99,
+    "longestStreak": 53,
+    "mostMissedDaysOfWeek": [
+     "wednesday"
+    ],
+    "enrollmentStart": null,
+    "enrollmentEnd": null
+   }
+  }
+ }
+}

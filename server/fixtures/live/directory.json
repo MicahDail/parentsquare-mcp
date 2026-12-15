@@ -1,0 +1,905 @@
+{
+ "data": {
+  "id": "SchoolDirectory-10001",
+  "type": "school_directory",
+  "attributes": {
+   "id": "SchoolDirectory-10001",
+   "hidden": true,
+   "staff_count": 55
+  },
+  "relationships": {
+   "institute": {
+    "data": {
+     "id": "School_10001",
+     "type": "institute"
+    }
+   },
+   "departments": {
+    "data": [
+     {
+      "id": "41001",
+      "type": "department"
+     }
+    ]
+   },
+   "staff": {
+    "data": [
+     {
+      "id": "80000028",
+      "type": "staff"
+     },
+     {
+      "id": "80000029",
+      "type": "staff"
+     },
+     {
+      "id": "80000030",
+      "type": "staff"
+     },
+     {
+      "id": "80000031",
+      "type": "staff"
+     },
+     {
+      "id": "80000032",
+      "type": "staff"
+     },
+     {
+      "id": "80000033",
+      "type": "staff"
+     },
+     {
+      "id": "80000034",
+      "type": "staff"
+     },
+     {
+      "id": "80000035",
+      "type": "staff"
+     },
+     {
+      "id": "80000036",
+      "type": "staff"
+     },
+     {
+      "id": "80000037",
+      "type": "staff"
+     },
+     {
+      "id": "80000038",
+      "type": "staff"
+     },
+     {
+      "id": "80000039",
+      "type": "staff"
+     },
+     {
+      "id": "80000040",
+      "type": "staff"
+     },
+     {
+      "id": "80000041",
+      "type": "staff"
+     },
+     {
+      "id": "80000042",
+      "type": "staff"
+     },
+     {
+      "id": "80000043",
+      "type": "staff"
+     },
+     {
+      "id": "80000044",
+      "type": "staff"
+     },
+     {
+      "id": "80000045",
+      "type": "staff"
+     },
+     {
+      "id": "80000046",
+      "type": "staff"
+     },
+     {
+      "id": "80000047",
+      "type": "staff"
+     },
+     {
+      "id": "80000048",
+      "type": "staff"
+     },
+     {
+      "id": "80000049",
+      "type": "staff"
+     },
+     {
+      "id": "80000050",
+      "type": "staff"
+     },
+     {
+      "id": "80000051",
+      "type": "staff"
+     },
+     {
+      "id": "80000052",
+      "type": "staff"
+     },
+     {
+      "id": "80000053",
+      "type": "staff"
+     },
+     {
+      "id": "80000054",
+      "type": "staff"
+     },
+     {
+      "id": "80000055",
+      "type": "staff"
+     },
+     {
+      "id": "80000056",
+      "type": "staff"
+     },
+     {
+      "id": "80000058",
+      "type": "staff"
+     },
+     {
+      "id": "80000059",
+      "type": "staff"
+     },
+     {
+      "id": "80000060",
+      "type": "staff"
+     },
+     {
+      "id": "80000061",
+      "type": "staff"
+     },
+     {
+      "id": "80000062",
+      "type": "staff"
+     },
+     {
+      "id": "80000063",
+      "type": "staff"
+     },
+     {
+      "id": "80000064",
+      "type": "staff"
+     },
+     {
+      "id": "80000065",
+      "type": "staff"
+     },
+     {
+      "id": "80000066",
+      "type": "staff"
+     },
+     {
+      "id": "80000067",
+      "type": "staff"
+     },
+     {
+      "id": "80000068",
+      "type": "staff"
+     },
+     {
+      "id": "80000069",
+      "type": "staff"
+     },
+     {
+      "id": "80000070",
+      "type": "staff"
+     },
+     {
+      "id": "80000071",
+      "type": "staff"
+     },
+     {
+      "id": "80000072",
+      "type": "staff"
+     },
+     {
+      "id": "80000073",
+      "type": "staff"
+     },
+     {
+      "id": "80000074",
+      "type": "staff"
+     },
+     {
+      "id": "80000075",
+      "type": "staff"
+     },
+     {
+      "id": "80000076",
+      "type": "staff"
+     },
+     {
+      "id": "80000077",
+      "type": "staff"
+     },
+     {
+      "id": "80000078",
+      "type": "staff"
+     },
+     {
+      "id": "80000082",
+      "type": "staff"
+     },
+     {
+      "id": "80000083",
+      "type": "staff"
+     },
+     {
+      "id": "80000086",
+      "type": "staff"
+     },
+     {
+      "id": "80000087",
+      "type": "staff"
+     },
+     {
+      "id": "80000088",
+      "type": "staff"
+     }
+    ]
+   }
+  }
+ },
+ "included": [
+  {
+   "id": "School_10001",
+   "type": "institute",
+   "attributes": {
+    "name": "EXAMPLE ELEMENTARY",
+    "visible_name": null,
+    "id": 10001,
+    "time_zone": "Central Time (US & Canada)",
+    "phone": "5555550100",
+    "phone_extension": null,
+    "app_name": "ParentSquare",
+    "time_zone_identifier": "America/Chicago",
+    "is_manual": false,
+    "is_sftp": true,
+    "has_current_rollover": false,
+    "external_provider": "txeis",
+    "address": "100 EXAMPLE STREET, Example, TX 00000",
+    "city_and_region": "Example, TX",
+    "district_name": "Example ISD",
+    "region": "TX",
+    "type": "school"
+   },
+   "relationships": {
+    "school_api_credential": {
+     "data": {
+      "id": "41002",
+      "type": "school_api_credential"
+     }
+    },
+    "smart_site_configuration": {
+     "data": {
+      "id": "41003",
+      "type": "configuration"
+     }
+    }
+   }
+  },
+  {
+   "id": "41001",
+   "type": "department",
+   "attributes": {
+    "id": 41001,
+    "name": "Example Front Office",
+    "phone_number": null,
+    "phone_extension": null
+   }
+  },
+  {
+   "id": "80000028",
+   "type": "staff",
+   "attributes": {
+    "id": 80000028,
+    "first_name": "Stafffirst01",
+    "last_name": "Stafflast01",
+    "role": "TEACHER",
+    "user_title": "Kindergarten"
+   }
+  },
+  {
+   "id": "80000029",
+   "type": "staff",
+   "attributes": {
+    "id": 80000029,
+    "first_name": "Stafffirst02",
+    "last_name": "Stafflast02",
+    "role": "TEACHER",
+    "user_title": "Kindergarten"
+   }
+  },
+  {
+   "id": "80000030",
+   "type": "staff",
+   "attributes": {
+    "id": 80000030,
+    "first_name": "Stafffirst03",
+    "last_name": "Stafflast03",
+    "role": "TEACHER",
+    "user_title": "Kindergarten"
+   }
+  },
+  {
+   "id": "80000031",
+   "type": "staff",
+   "attributes": {
+    "id": 80000031,
+    "first_name": "Stafffirst04",
+    "last_name": "Stafflast04",
+    "role": "TEACHER",
+    "user_title": "Kindergarten"
+   }
+  },
+  {
+   "id": "80000032",
+   "type": "staff",
+   "attributes": {
+    "id": 80000032,
+    "first_name": "Stafffirst05",
+    "last_name": "Stafflast05",
+    "role": "TEACHER",
+    "user_title": "TEACHER/COACH"
+   }
+  },
+  {
+   "id": "80000033",
+   "type": "staff",
+   "attributes": {
+    "id": 80000033,
+    "first_name": "Stafffirst06",
+    "last_name": "Stafflast06",
+    "role": "TEACHER",
+    "user_title": "Art / G.T. Teacher"
+   }
+  },
+  {
+   "id": "80000034",
+   "type": "staff",
+   "attributes": {
+    "id": 80000034,
+    "first_name": "Stafffirst07",
+    "last_name": "Stafflast07",
+    "role": "TEACHER",
+    "user_title": "ELEMENTARY TEACHER"
+   }
+  },
+  {
+   "id": "80000035",
+   "type": "staff",
+   "attributes": {
+    "id": 80000035,
+    "first_name": "Stafffirst08",
+    "last_name": "Stafflast08",
+    "role": "TEACHER",
+    "user_title": "1st"
+   }
+  },
+  {
+   "id": "80000036",
+   "type": "staff",
+   "attributes": {
+    "id": 80000036,
+    "first_name": "Stafffirst09",
+    "last_name": "Stafflast09",
+    "role": "TEACHER",
+    "user_title": "1st"
+   }
+  },
+  {
+   "id": "80000037",
+   "type": "staff",
+   "attributes": {
+    "id": 80000037,
+    "first_name": "Stafffirst10",
+    "last_name": "Stafflast10",
+    "role": "TEACHER",
+    "user_title": "1st"
+   }
+  },
+  {
+   "id": "80000038",
+   "type": "staff",
+   "attributes": {
+    "id": 80000038,
+    "first_name": "Stafffirst11",
+    "last_name": "Stafflast11",
+    "role": "TEACHER",
+    "user_title": "2nd"
+   }
+  },
+  {
+   "id": "80000039",
+   "type": "staff",
+   "attributes": {
+    "id": 80000039,
+    "first_name": "Stafffirst12",
+    "last_name": "Stafflast12",
+    "role": "TEACHER",
+    "user_title": "2nd"
+   }
+  },
+  {
+   "id": "80000040",
+   "type": "staff",
+   "attributes": {
+    "id": 80000040,
+    "first_name": "Stafffirst13",
+    "last_name": "Stafflast13",
+    "role": "TEACHER",
+    "user_title": "2nd"
+   }
+  },
+  {
+   "id": "80000041",
+   "type": "staff",
+   "attributes": {
+    "id": 80000041,
+    "first_name": "Stafffirst14",
+    "last_name": "Stafflast14",
+    "role": "TEACHER",
+    "user_title": "2nd"
+   }
+  },
+  {
+   "id": "80000042",
+   "type": "staff",
+   "attributes": {
+    "id": 80000042,
+    "first_name": "Stafffirst15",
+    "last_name": "Stafflast15",
+    "role": "STAFF",
+    "user_title": "ELEMENTARY SPECIAL EDUCATION"
+   }
+  },
+  {
+   "id": "80000043",
+   "type": "staff",
+   "attributes": {
+    "id": 80000043,
+    "first_name": "Stafffirst16",
+    "last_name": "Stafflast16",
+    "role": "STAFF",
+    "user_title": "ELEMENTARY SPECIAL EDUCATION"
+   }
+  },
+  {
+   "id": "80000044",
+   "type": "staff",
+   "attributes": {
+    "id": 80000044,
+    "first_name": "Stafffirst17",
+    "last_name": "Stafflast17",
+    "role": "TEACHER",
+    "user_title": "3rd English"
+   }
+  },
+  {
+   "id": "80000045",
+   "type": "staff",
+   "attributes": {
+    "id": 80000045,
+    "first_name": "Stafffirst18",
+    "last_name": "Stafflast18",
+    "role": "TEACHER",
+    "user_title": "ELEMENTARY SPECIAL EDUCATION"
+   }
+  },
+  {
+   "id": "80000046",
+   "type": "staff",
+   "attributes": {
+    "id": 80000046,
+    "first_name": "Stafffirst19",
+    "last_name": "Stafflast19",
+    "role": "TEACHER",
+    "user_title": "3rd Science"
+   }
+  },
+  {
+   "id": "80000047",
+   "type": "staff",
+   "attributes": {
+    "id": 80000047,
+    "first_name": "Stafffirst20",
+    "last_name": "Stafflast20",
+    "role": "TEACHER",
+    "user_title": "3rd Social Studies"
+   }
+  },
+  {
+   "id": "80000048",
+   "type": "staff",
+   "attributes": {
+    "id": 80000048,
+    "first_name": "Stafffirst21",
+    "last_name": "Stafflast21",
+    "role": "TEACHER",
+    "user_title": "4th English"
+   }
+  },
+  {
+   "id": "80000049",
+   "type": "staff",
+   "attributes": {
+    "id": 80000049,
+    "first_name": "Stafffirst22",
+    "last_name": "Stafflast22",
+    "role": "TEACHER",
+    "user_title": "4th Math"
+   }
+  },
+  {
+   "id": "80000050",
+   "type": "staff",
+   "attributes": {
+    "id": 80000050,
+    "first_name": "Stafffirst23",
+    "last_name": "Stafflast23",
+    "role": "TEACHER",
+    "user_title": "4th Social Studies"
+   }
+  },
+  {
+   "id": "80000051",
+   "type": "staff",
+   "attributes": {
+    "id": 80000051,
+    "first_name": "Stafffirst24",
+    "last_name": "Stafflast24",
+    "role": "TEACHER",
+    "user_title": "5th English"
+   }
+  },
+  {
+   "id": "80000052",
+   "type": "staff",
+   "attributes": {
+    "id": 80000052,
+    "first_name": "Stafffirst25",
+    "last_name": "Stafflast25",
+    "role": "TEACHER",
+    "user_title": "5th Math"
+   }
+  },
+  {
+   "id": "80000053",
+   "type": "staff",
+   "attributes": {
+    "id": 80000053,
+    "first_name": "Stafffirst26",
+    "last_name": "Stafflast26",
+    "role": "TEACHER",
+    "user_title": "5th Science"
+   }
+  },
+  {
+   "id": "80000054",
+   "type": "staff",
+   "attributes": {
+    "id": 80000054,
+    "first_name": "Stafffirst27",
+    "last_name": "Stafflast27",
+    "role": "TEACHER",
+    "user_title": "5th Social Studies"
+   }
+  },
+  {
+   "id": "80000055",
+   "type": "staff",
+   "attributes": {
+    "id": 80000055,
+    "first_name": "Stafffirst28",
+    "last_name": "Stafflast28",
+    "role": "TEACHER",
+    "user_title": "Pre-Kindergarten"
+   }
+  },
+  {
+   "id": "80000056",
+   "type": "staff",
+   "attributes": {
+    "id": 80000056,
+    "first_name": "Stafffirst29",
+    "last_name": "Stafflast29",
+    "role": "TEACHER",
+    "user_title": "Pre-Kindergarten"
+   }
+  },
+  {
+   "id": "80000058",
+   "type": "staff",
+   "attributes": {
+    "id": 80000058,
+    "first_name": "Stafffirst30",
+    "last_name": "Stafflast30",
+    "role": "ADMIN",
+    "user_title": "Career and Technical Education"
+   }
+  },
+  {
+   "id": "80000059",
+   "type": "staff",
+   "attributes": {
+    "id": 80000059,
+    "first_name": "Stafffirst31",
+    "last_name": "Stafflast31",
+    "role": "ADMIN",
+    "user_title": "TECHNOLOGY DIRECTOR"
+   }
+  },
+  {
+   "id": "80000060",
+   "type": "staff",
+   "attributes": {
+    "id": 80000060,
+    "first_name": "Stafffirst32",
+    "last_name": "Stafflast32",
+    "role": "STAFF",
+    "user_title": "HOURLY EMPLOYEES"
+   }
+  },
+  {
+   "id": "80000061",
+   "type": "staff",
+   "attributes": {
+    "id": 80000061,
+    "first_name": "Stafffirst33",
+    "last_name": "Stafflast33",
+    "role": "ADMIN",
+    "user_title": "Counselor"
+   }
+  },
+  {
+   "id": "80000062",
+   "type": "staff",
+   "attributes": {
+    "id": 80000062,
+    "first_name": "Stafffirst19",
+    "last_name": "Stafflast34",
+    "role": "ADMIN",
+    "user_title": "ASST ELEM SCHOOL PRINCIPAL"
+   }
+  },
+  {
+   "id": "80000063",
+   "type": "staff",
+   "attributes": {
+    "id": 80000063,
+    "first_name": "Stafffirst35",
+    "last_name": "Stafflast35",
+    "role": "STAFF",
+    "user_title": "ELEMENTARY AIDE"
+   }
+  },
+  {
+   "id": "80000064",
+   "type": "staff",
+   "attributes": {
+    "id": 80000064,
+    "first_name": "Stafffirst36",
+    "last_name": "Stafflast36",
+    "role": "STAFF",
+    "user_title": "ELEMENTARY AIDE"
+   }
+  },
+  {
+   "id": "80000065",
+   "type": "staff",
+   "attributes": {
+    "id": 80000065,
+    "first_name": "Stafffirst37",
+    "last_name": "Stafflast37",
+    "role": "PRINCIPAL",
+    "user_title": "Principal"
+   }
+  },
+  {
+   "id": "80000066",
+   "type": "staff",
+   "attributes": {
+    "id": 80000066,
+    "first_name": "Stafffirst08",
+    "last_name": "Stafflast38",
+    "role": "ADMIN",
+    "user_title": "PRINCIPAL'S SECRETARY"
+   }
+  },
+  {
+   "id": "80000067",
+   "type": "staff",
+   "attributes": {
+    "id": 80000067,
+    "first_name": "Stafffirst39",
+    "last_name": "Stafflast39",
+    "role": "STAFF",
+    "user_title": "POLICE DEPT"
+   }
+  },
+  {
+   "id": "80000068",
+   "type": "staff",
+   "attributes": {
+    "id": 80000068,
+    "first_name": "Stafffirst08",
+    "last_name": "Stafflast40",
+    "role": "STAFF",
+    "user_title": "LIBRARY AIDE"
+   }
+  },
+  {
+   "id": "80000069",
+   "type": "staff",
+   "attributes": {
+    "id": 80000069,
+    "first_name": "Stafffirst08",
+    "last_name": "Stafflast41",
+    "role": "STAFF",
+    "user_title": "ELEMENTARY AIDE"
+   }
+  },
+  {
+   "id": "80000070",
+   "type": "staff",
+   "attributes": {
+    "id": 80000070,
+    "first_name": "Stafffirst42",
+    "last_name": "Stafflast42",
+    "role": "STAFF",
+    "user_title": "ELEMENTARY AIDE"
+   }
+  },
+  {
+   "id": "80000071",
+   "type": "staff",
+   "attributes": {
+    "id": 80000071,
+    "first_name": "Stafffirst43",
+    "last_name": "Stafflast43",
+    "role": "STAFF",
+    "user_title": "ELEMENTARY TEACHER"
+   }
+  },
+  {
+   "id": "80000072",
+   "type": "staff",
+   "attributes": {
+    "id": 80000072,
+    "first_name": "Stafffirst44",
+    "last_name": "Stafflast44",
+    "role": "STAFF",
+    "user_title": "ELEMENTARY AIDE"
+   }
+  },
+  {
+   "id": "80000073",
+   "type": "staff",
+   "attributes": {
+    "id": 80000073,
+    "first_name": "Stafffirst45",
+    "last_name": "Stafflast45",
+    "role": "STAFF",
+    "user_title": "Director of Food Services"
+   }
+  },
+  {
+   "id": "80000074",
+   "type": "staff",
+   "attributes": {
+    "id": 80000074,
+    "first_name": "Stafffirst46",
+    "last_name": "Stafflast46",
+    "role": "ADMIN",
+    "user_title": "PEIMS Coordinator"
+   }
+  },
+  {
+   "id": "80000075",
+   "type": "staff",
+   "attributes": {
+    "id": 80000075,
+    "first_name": "Stafffirst47",
+    "last_name": "Stafflast47",
+    "role": "TEACHER",
+    "user_title": "3rd Math"
+   }
+  },
+  {
+   "id": "80000076",
+   "type": "staff",
+   "attributes": {
+    "id": 80000076,
+    "first_name": "Stafffirst48",
+    "last_name": "Stafflast48",
+    "role": "TEACHER",
+    "user_title": "1st"
+   }
+  },
+  {
+   "id": "80000077",
+   "type": "staff",
+   "attributes": {
+    "id": 80000077,
+    "first_name": "Stafffirst49",
+    "last_name": "Stafflast03",
+    "role": "TEACHER",
+    "user_title": "4th Science"
+   }
+  },
+  {
+   "id": "80000078",
+   "type": "staff",
+   "attributes": {
+    "id": 80000078,
+    "first_name": "Stafffirst50",
+    "last_name": "Stafflast50",
+    "role": "STAFF",
+    "user_title": "ELEMENTARY TEACHER"
+   }
+  },
+  {
+   "id": "80000082",
+   "type": "staff",
+   "attributes": {
+    "id": 80000082,
+    "first_name": "Stafffirst51",
+    "last_name": "Stafflast51",
+    "role": "STAFF",
+    "user_title": "NURSE"
+   }
+  },
+  {
+   "id": "80000083",
+   "type": "staff",
+   "attributes": {
+    "id": 80000083,
+    "first_name": "Stafffirst52",
+    "last_name": "Stafflast52",
+    "role": "STAFF",
+    "user_title": "ELEMENTARY AIDE"
+   }
+  },
+  {
+   "id": "80000086",
+   "type": "staff",
+   "attributes": {
+    "id": 80000086,
+    "first_name": "Stafffirst53",
+    "last_name": "Stafflast14",
+    "role": "TEACHER",
+    "user_title": "STC Teacher"
+   }
+  },
+  {
+   "id": "80000087",
+   "type": "staff",
+   "attributes": {
+    "id": 80000087,
+    "first_name": "Stafffirst54",
+    "last_name": "Stafflast54",
+    "role": "STAFF",
+    "user_title": "STC Aide"
+   }
+  },
+  {
+   "id": "80000088",
+   "type": "staff",
+   "attributes": {
+    "id": 80000088,
+    "first_name": "Stafffirst55",
+    "last_name": "Stafflast30",
+    "role": "STAFF",
+    "user_title": "STC Aide"
+   }
+  }
+ ]
+}

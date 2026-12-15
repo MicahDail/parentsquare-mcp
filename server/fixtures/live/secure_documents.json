@@ -1,0 +1,91 @@
+{
+ "data": {
+  "parentSecureDocumentsView": {
+   "documents": [
+    {
+     "id": 90000001,
+     "mainSecureDocumentId": 91000001,
+     "documentTitle": "Field Trip Permission Form",
+     "body": "<p>Please review and sign the permission form for StudentA.</p>",
+     "sentAt": "2026-12-01T15:00:00Z",
+     "signatureRequired": true,
+     "deadline": "2026-12-20",
+     "signed": false,
+     "signedAt": null,
+     "signerFullName": null,
+     "completedOffline": false,
+     "signatureExpired": false,
+     "instituteId": 10001,
+     "instituteType": "school",
+     "instituteName": "EXAMPLE ELEMENTARY",
+     "studentId": 40000001,
+     "studentName": "StudentA",
+     "showDueDate": true,
+     "reviewAndSignPath": "/student_secure_documents/90000001/secure_document_signature/new",
+     "viewDocumentPath": null
+    },
+    {
+     "id": 90000002,
+     "mainSecureDocumentId": 91000002,
+     "documentTitle": "Handbook Acknowledgement",
+     "body": null,
+     "sentAt": "2026-11-10T15:00:00Z",
+     "signatureRequired": true,
+     "deadline": "2026-11-30",
+     "signed": true,
+     "signedAt": "2026-11-12T18:30:00Z",
+     "signerFullName": "Pat Parent",
+     "completedOffline": false,
+     "signatureExpired": false,
+     "instituteId": 10001,
+     "instituteType": "school",
+     "instituteName": "EXAMPLE ELEMENTARY",
+     "studentId": 40000002,
+     "studentName": "StudentB",
+     "showDueDate": true,
+     "reviewAndSignPath": null,
+     "viewDocumentPath": "/main_secure_documents/91000002"
+    },
+    {
+     "id": 90000003,
+     "mainSecureDocumentId": 91000003,
+     "documentTitle": "Lunch Menu December",
+     "body": null,
+     "sentAt": "2026-12-02T15:00:00Z",
+     "signatureRequired": false,
+     "deadline": null,
+     "signed": false,
+     "signedAt": null,
+     "signerFullName": null,
+     "completedOffline": false,
+     "signatureExpired": false,
+     "instituteId": 10001,
+     "instituteType": "school",
+     "instituteName": "EXAMPLE ELEMENTARY",
+     "studentId": null,
+     "studentName": null,
+     "showDueDate": false,
+     "reviewAndSignPath": null,
+     "viewDocumentPath": "/main_secure_documents/91000003"
+    }
+   ],
+   "instituteFilterOptions": [
+    {
+     "instituteId": 10001,
+     "instituteType": "school",
+     "instituteName": "EXAMPLE ELEMENTARY"
+    }
+   ],
+   "studentFilterOptions": [
+    {
+     "studentKey": "student-a-key",
+     "studentName": "StudentA"
+    },
+    {
+     "studentKey": "student-b-key",
+     "studentName": "StudentB"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,63 @@
+{
+  "$schema": "https://raw.githubusercontent.com/anthropics/mcpb/main/dist/mcpb-manifest.schema.json",
+  "manifest_version": "0.3",
+  "name": "parentsquare-mcp",
+  "display_name": "ParentSquare (unofficial, read-only)",
+  "version": "0.6.1",
+  "description": "Unofficial read-only MCP server for ParentSquare, the school parent portal. Uses ParentSquare's private web API.",
+  "author": {
+    "name": "Micah Dail"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MicahDail/parentsquare-mcp"
+  },
+  "server": {
+    "type": "node",
+    "entry_point": "bundle/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/bundle/index.js"
+      ],
+      "env": {
+        "PARENTSQUARE_EMAIL": "${user_config.email}",
+        "PARENTSQUARE_PASSWORD": "${user_config.password}",
+        "PARENTSQUARE_SESSION_COOKIE": "${user_config.session_cookie}"
+      }
+    }
+  },
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
+    "runtimes": {
+      "node": ">=22"
+    }
+  },
+  "user_config": {
+    "email": {
+      "type": "string",
+      "title": "ParentSquare email",
+      "description": "Login email or phone for your ParentSquare account.",
+      "required": false
+    },
+    "password": {
+      "type": "string",
+      "title": "ParentSquare password",
+      "description": "Password for your ParentSquare account.",
+      "required": false,
+      "sensitive": true
+    },
+    "session_cookie": {
+      "type": "string",
+      "title": "Session cookie (optional)",
+      "description": "Fallback: Cookie header copied from a signed-in browser.",
+      "required": false,
+      "sensitive": true
+    }
+  }
+}

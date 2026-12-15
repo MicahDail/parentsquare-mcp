@@ -1,0 +1,47 @@
+{
+ "40000001": {
+  "data": {
+   "attendanceIngestionStudentAbsenceHistory": [
+    {
+     "attendanceDate": "2026-12-01",
+     "normalizedAbsenceType": "excused",
+     "sisAbsenceCode": "A",
+     "sisTitle": "Excused Absence",
+     "sisDescription": "Student is absent with documented excuse",
+     "excludeFromDaysAbsent": false,
+     "isSuspension": false,
+     "value": 1,
+     "meridiem": "none"
+    },
+    {
+     "attendanceDate": "2026-09-16",
+     "normalizedAbsenceType": "excused",
+     "sisAbsenceCode": "A",
+     "sisTitle": "Excused Absence",
+     "sisDescription": "Student is absent with documented excuse",
+     "excludeFromDaysAbsent": false,
+     "isSuspension": false,
+     "value": 0.5,
+     "meridiem": "pm"
+    }
+   ]
+  }
+ },
+ "40000002": {
+  "data": {
+   "attendanceIngestionStudentAbsenceHistory": [
+    {
+     "attendanceDate": "2026-10-05",
+     "normalizedAbsenceType": "unexcused",
+     "sisAbsenceCode": "U",
+     "sisTitle": "Unexcused Absence",
+     "sisDescription": "Student is absent without excuse",
+     "excludeFromDaysAbsent": false,
+     "isSuspension": false,
+     "value": 1,
+     "meridiem": "none"
+    }
+   ]
+  }
+ }
+}

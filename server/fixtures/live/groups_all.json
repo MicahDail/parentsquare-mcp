@@ -1,0 +1,20 @@
+{
+ "groupsIndex": {
+  "list": {
+   "hasGroups": true,
+   "categorizedGroups": [
+    {
+     "name": "School",
+     "groups": [
+      {
+       "id": 6000001,
+       "name": "Example Group A",
+       "category": "School",
+       "isPublic": false
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

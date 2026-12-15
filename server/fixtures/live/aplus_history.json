@@ -1,0 +1,46 @@
+{
+ "40000001": {
+  "data": {
+   "attendancePlusStudentAbsenceHistory": [
+    {
+     "attendanceDate": "2026-12-01",
+     "duration": "full_day",
+     "period": null,
+     "sectionName": null,
+     "normalizedAbsenceType": "excused",
+     "reason": "Excused Absence"
+    },
+    {
+     "attendanceDate": "2026-12-01",
+     "duration": "period",
+     "period": "7",
+     "sectionName": "SCIENCE KG-TEACHER-A",
+     "normalizedAbsenceType": "excused",
+     "reason": "Excused Absence"
+    },
+    {
+     "attendanceDate": "2026-09-16",
+     "duration": "period",
+     "period": "7",
+     "sectionName": "SCIENCE KG-TEACHER-A",
+     "normalizedAbsenceType": "excused",
+     "reason": "Excused Absence"
+    }
+   ]
+  }
+ },
+ "40000002": {
+  "data": {
+   "attendancePlusStudentAbsenceHistory": [
+    {
+     "attendanceDate": "2026-10-05",
+     "duration": "full_day",
+     "period": null,
+     "sectionName": null,
+     "normalizedAbsenceType": "unexcused",
+     "reason": "Unexcused Absence"
+    }
+   ]
+  }
+ }
+}

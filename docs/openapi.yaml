@@ -1,0 +1,440 @@
+openapi: 3.1.0
+info:
+  title: ParentSquare private web API (unofficial, reverse-engineered)
+  version: 0.6.1 # x-release-please-version
+  description: |
+    Unofficial description of the private interface used by the ParentSquare web app, mapped from a
+    read-only browse of one household account (Dec 2026). Not affiliated with or endorsed by ParentSquare.
+    It can change without notice. Use only with your own account.
+
+    Auth is a Rails cookie session plus CSRF. HTML pages expose `<meta name="csrf-token">`; XHR calls send it
+    as the `X-CSRF-Token` header. Operations whose responses are server-rendered HTML are marked
+    `text/html` and describe the selectors used for scraping in their description.
+servers:
+  - url: https://www.parentsquare.com
+security:
+  - cookieSession: []
+components:
+  securitySchemes:
+    cookieSession:
+      type: apiKey
+      in: cookie
+      name: ps_s
+      description: Rails session cookie(s). `ps_s` is set on anonymous GET /signin; after login the session uses `ps_s`, `ps_r`, `ps_d`, `ps_a`, `ps_k` (verified live).
+    csrfToken:
+      type: apiKey
+      in: header
+      name: X-CSRF-Token
+      description: Value of `<meta name="csrf-token">` from any signed-in HTML page.
+  parameters:
+    schoolId: { name: schoolId, in: path, required: true, schema: { type: integer }, example: 10001 }
+    feedId: { name: feedId, in: path, required: true, schema: { type: integer } }
+    page: { name: page, in: query, required: false, schema: { type: integer, minimum: 1 } }
+  schemas:
+    Institute:
+      type: object
+      properties:
+        id: { type: integer }
+        type: { type: string, enum: [school, district] }
+    GraphQLRequest:
+      type: object
+      required: [query]
+      properties:
+        operationName: { type: string }
+        query: { type: string }
+        variables: { type: object, additionalProperties: true }
+    CalendarEvent:
+      type: object
+      properties:
+        id: { type: [integer, 'null'] }
+        uid: { type: [string, 'null'], description: present on district (external calendar) events }
+        type: { type: string }
+        title: { type: string }
+        summary: { type: [string, 'null'], description: calendar/source name }
+        description: { type: [string, 'null'] }
+        start: { type: string }
+        end: { type: [string, 'null'], description: exclusive for all-day events }
+        allDay: { type: boolean }
+        recurring: { type: boolean }
+        url: { type: [string, 'null'] }
+        origin: { type: string, examples: [parentsquare, google] }
+        location: { type: [string, 'null'] }
+    ThreadSummary:
+      type: object
+      properties:
+        id: { type: integer }
+        chatThreadId: { type: integer }
+        title: { type: string }
+        isGroupChat: { type: boolean }
+        isRead: { type: boolean }
+        lastMessagePreview: { type: string }
+        lastMessageAt: { type: string, format: date-time }
+        messagesCount: { type: integer }
+        participantsCount: { type: integer }
+    AbsenceReport:
+      type: object
+      properties:
+        uuid: { type: string }
+        student:
+          type: object
+          properties:
+            studentId: { type: integer }
+            fullName: { type: string }
+        reason: { type: string }
+        message: { type: [string, 'null'] }
+        createdByFullName: { type: string }
+        absenceStartDate: { type: string, format: date }
+        absenceEndDate: { type: string, format: date }
+        spans: { type: array, items: { type: object } }
+        attachments: { type: array, items: { type: object } }
+paths:
+  /signin:
+    get:
+      summary: Sign-in page (anonymous)
+      security: []
+      description: Returns the login form and sets the `ps_s` cookie. Contains `<meta name="csrf-token">`. Verified anonymously.
+      responses:
+        '200': { description: HTML login form, content: { text/html: { schema: { type: string } } } }
+        '403': { description: Returned when the request lacks browser-like Accept headers }
+  /sessions:
+    post:
+      summary: Password login (verified live)
+      security: []
+      description: |
+        Verified live 2026-12-13. Form fields: `utf8`, `authenticity_token`, `session[email]`, `session[password]`,
+        `commit=Sign In`, sent with the `ps_s` cookie from GET /signin. Success: 302 to
+        `/users/{userId}/contacts`, then `/users/{userId}/recommended_merges`, `/`, `/schools/{schoolId}`,
+        `/schools/{schoolId}/feeds`; sets cookies `ps_r`, `ps_d`, `ps_a`, `ps_s`. Failed login (e.g. blank email)
+        returns 200 with the form. MFA (`/mfa/send_code`, `/mfa/submit`) was not encountered.
+      requestBody:
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                utf8: { type: string }
+                authenticity_token: { type: string }
+                session[email]: { type: string }
+                session[password]: { type: string, format: password }
+                commit: { type: string }
+      responses:
+        '302': { description: "Redirect on success (Location: /users/{userId}/contacts)" }
+        '200': { description: Login form re-rendered (failed login) }
+  /graphql:
+    post:
+      summary: GraphQL endpoint (messages, attendance reporting)
+      security:
+        - cookieSession: []
+          csrfToken: []
+      description: |
+        Read-only queries observed: DirectMessageUnreadCount, DirectMessageThreadList, DirectMessageThreadDetails,
+        DirectMessageThreadMessages, parentAbsenceReportingAbsenceReportListView,
+        parentAbsenceReportingAbsenceReasonOptions, parentAbsenceReportingReportableStudentList, GetGroups.
+        0.6.0: ParentSecureDocumentsView (input {language}, required) for Documents; Attendance Plus parent view:
+        attendancePlusSchoolYearList, AttendancePlusStudentProfile, attendancePlusStudentAttendanceCalendar,
+        attendancePlusStudentAbsenceHistory, attendanceIngestionStudentPeriodAbsenceHistory (see docs/API-MAP.md).
+        Documents are saved in capture/graphql-ops/. Mutations exist in the app but are out of scope.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/GraphQLRequest' }
+            examples:
+              threadList:
+                value:
+                  operationName: DirectMessageThreadList
+                  query: query DirectMessageThreadList(...) { ... }
+                  variables: { institute: { id: 10001, type: school }, page: 1, pageSize: 15 }
+      responses:
+        '200':
+          description: GraphQL response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: object, additionalProperties: true }
+                  errors: { type: array, items: { type: object } }
+  /schools/{schoolId}/feeds:
+    get:
+      summary: Posts / announcements feed (HTML scrape)
+      description: |
+        Server-rendered HTML. Posts: `li.feeds-list-item`, root `div#feed_{id}[data-feed-levels]`;
+        title `a[data-slot=post-header-title-link]`; author `[data-slot=post-header-author]`;
+        time `.time-ago[data-timestamp]` (UTC); body `.expanded-text.description-text .description`;
+        attachments `ul.attachments > li`; event info `[data-slot=event-date-button]`; pagination `?page=N`.
+      parameters:
+        - $ref: '#/components/parameters/schoolId'
+        - $ref: '#/components/parameters/page'
+      responses:
+        '200': { description: HTML, content: { text/html: { schema: { type: string } } } }
+  /sections/{sectionId}/feeds:
+    get:
+      summary: Class section feed (HTML scrape, same template as school feed)
+      parameters:
+        - { name: sectionId, in: path, required: true, schema: { type: integer } }
+        - $ref: '#/components/parameters/page'
+      responses:
+        '200': { description: HTML, content: { text/html: { schema: { type: string } } } }
+  /groups/{groupId}/feeds:
+    get:
+      summary: Group feed (HTML scrape, same template as school feed)
+      parameters:
+        - { name: groupId, in: path, required: true, schema: { type: integer } }
+        - $ref: '#/components/parameters/page'
+      responses:
+        '200': { description: HTML, content: { text/html: { schema: { type: string } } } }
+  /feeds/{feedId}:
+    get:
+      summary: Post / event / sign-up / photo post detail (HTML scrape)
+      description: |
+        Container `div#feed_{id}`; title `.feed-title .subject`; author `.feed-metadata-from a.user-name`;
+        time `.feed-metadata-time .time-ago[data-timestamp]`; audience `.feed-metadata-time .text-dark`;
+        body `.description.ps-author-html`; event `.feed-cal`; attachments `ul.attachments`;
+        comments `.comments-box .comments` + `.comment-count`; sign-up lists `.volunteer-list` with
+        `.wish-list-item-row`, `.count-open`, `.count-filled`, `li.col-sign-ups-entry`.
+      parameters:
+        - $ref: '#/components/parameters/feedId'
+      responses:
+        '200': { description: HTML, content: { text/html: { schema: { type: string } } } }
+  /feeds/{feedId}/attachment/{attachmentId}:
+    get:
+      summary: Download an attachment (redirects to signed media URL)
+      parameters:
+        - $ref: '#/components/parameters/feedId'
+        - { name: attachmentId, in: path, required: true, schema: { type: integer } }
+      responses:
+        '302': { description: Redirect to media host }
+  /feeds/{feedId}/add_cal.ics:
+    get:
+      summary: iCalendar file for an event post (not fetched)
+      parameters:
+        - $ref: '#/components/parameters/feedId'
+        - { name: school_id, in: query, schema: { type: integer } }
+      responses:
+        '200': { description: ICS, content: { text/calendar: { schema: { type: string } } } }
+  /schools/{schoolId}/users/{userId}/chats:
+    get:
+      summary: Messages page (HTML shell; data loaded via /graphql)
+      parameters:
+        - $ref: '#/components/parameters/schoolId'
+        - { name: userId, in: path, required: true, schema: { type: integer } }
+      responses:
+        '200': { description: HTML, content: { text/html: { schema: { type: string } } } }
+  /schools/{schoolId}/notices:
+    get:
+      summary: Alerts & notices (HTML scrape)
+      description: "Content container `div#notices` (verified live). Empty state is a paragraph saying there are no new notices. Markup of actual notice items not yet observed."
+      parameters:
+        - $ref: '#/components/parameters/schoolId'
+        - { name: html, in: query, schema: { type: boolean }, example: true }
+      responses:
+        '200': { description: HTML, content: { text/html: { schema: { type: string } } } }
+  /schools/{schoolId}/parent_absence_reporting:
+    get:
+      summary: Attendance / absence reporting page (HTML shell; data via /graphql)
+      parameters:
+        - $ref: '#/components/parameters/schoolId'
+      responses:
+        '200': { description: HTML, content: { text/html: { schema: { type: string } } } }
+  /schools/{schoolId}/calendars:
+    get:
+      summary: Calendar page (HTML shell; loads the *-events endpoints)
+      parameters:
+        - $ref: '#/components/parameters/schoolId'
+      responses:
+        '200': { description: HTML, content: { text/html: { schema: { type: string } } } }
+  /schools/{schoolId}/calendars.ics:
+    get:
+      summary: School calendar as an iCalendar feed (verified live; requires a signed-in session, anonymous gets 302 to /signin)
+      parameters:
+        - $ref: '#/components/parameters/schoolId'
+      responses:
+        '200': { description: "iCalendar text (PRODID icalendar-ruby; all-day VEVENTs; sample had 73 events from 2026-12-18 to 2027-05-28)", content: { text/calendar: { schema: { type: string } } } }
+        '302': { description: Redirect to /signin when not signed in }
+  /schools/{schoolId}/users/{subscribeToken}/calendar.ics:
+    get:
+      summary: Per-user tokenized subscribe feed (token in path acts as the credential; linked as webcal from the calendar page; not used by the MCP server)
+      parameters:
+        - $ref: '#/components/parameters/schoolId'
+        - { name: subscribeToken, in: path, required: true, schema: { type: string } }
+      responses:
+        '200': { description: iCalendar text, content: { text/calendar: { schema: { type: string } } } }
+  /schools/{schoolId}/district-events:
+    get:
+      summary: District calendar events (JSON)
+      parameters:
+        - $ref: '#/components/parameters/schoolId'
+        - { name: start, in: query, required: true, schema: { type: string }, example: '2026-11-29T00:00:00-06:00' }
+        - { name: end, in: query, required: true, schema: { type: string }, example: '2027-01-10T00:00:00-06:00' }
+        - { name: timeZone, in: query, schema: { type: string }, example: America/Chicago }
+      responses:
+        '200': { description: Events, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/CalendarEvent' } } } } }
+  /schools/{schoolId}/school-events:
+    get:
+      summary: School calendar events (JSON)
+      parameters:
+        - $ref: '#/components/parameters/schoolId'
+        - { name: start, in: query, required: true, schema: { type: string } }
+        - { name: end, in: query, required: true, schema: { type: string } }
+        - { name: timeZone, in: query, schema: { type: string } }
+      responses:
+        '200': { description: Events, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/CalendarEvent' } } } } }
+  /schools/{schoolId}/class-events:
+    get:
+      summary: Class calendar events (JSON)
+      parameters:
+        - $ref: '#/components/parameters/schoolId'
+        - { name: start, in: query, required: true, schema: { type: string } }
+        - { name: end, in: query, required: true, schema: { type: string } }
+        - { name: timeZone, in: query, schema: { type: string } }
+      responses:
+        '200': { description: Events, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/CalendarEvent' } } } } }
+  /schools/{schoolId}/group-events:
+    get:
+      summary: Group calendar events (JSON; `null` when none)
+      parameters:
+        - $ref: '#/components/parameters/schoolId'
+        - { name: start, in: query, required: true, schema: { type: string } }
+        - { name: end, in: query, required: true, schema: { type: string } }
+        - { name: timeZone, in: query, schema: { type: string } }
+      responses:
+        '200': { description: Events or null, content: { application/json: { schema: { type: [array, 'null'], items: { $ref: '#/components/schemas/CalendarEvent' } } } } }
+  /schools/{schoolId}/sign_ups:
+    get:
+      summary: Sign-ups & RSVPs list (HTML scrape)
+      description: '`li.feeds-list-item` entries embedding `.volunteer-list` wish lists; header summary `[data-slot=post-header-activity-text]` ("53/53 Items").'
+      parameters:
+        - $ref: '#/components/parameters/schoolId'
+      responses:
+        '200': { description: HTML, content: { text/html: { schema: { type: string } } } }
+  /schools/{schoolId}/feeds/photos:
+    get:
+      summary: Photos (HTML scrape)
+      description: '`.ps-accordion-group[id=feed{feedId}]`; title `.subject`; meta `ul.note-at-top li`; attachments `ul.attachments > li.image` (thumbnail `img[src]`, full `img[fallback]`).'
+      parameters:
+        - $ref: '#/components/parameters/schoolId'
+        - $ref: '#/components/parameters/page'
+      responses:
+        '200': { description: HTML, content: { text/html: { schema: { type: string } } } }
+  /schools/{schoolId}/feeds/files:
+    get:
+      summary: Files (HTML scrape; same accordion structure as photos)
+      parameters:
+        - $ref: '#/components/parameters/schoolId'
+        - $ref: '#/components/parameters/page'
+      responses:
+        '200': { description: HTML, content: { text/html: { schema: { type: string } } } }
+  /schools/{schoolId}/feeds/videos:
+    get:
+      summary: Videos (not captured)
+      parameters:
+        - $ref: '#/components/parameters/schoolId'
+      responses:
+        '200': { description: HTML, content: { text/html: { schema: { type: string } } } }
+  /api/v2/schools/{schoolId}/directory:
+    get:
+      summary: School staff directory (JSON:API)
+      security:
+        - cookieSession: []
+          csrfToken: []
+      parameters:
+        - $ref: '#/components/parameters/schoolId'
+      responses:
+        '200':
+          description: JSON:API document with included institute, departments and staff
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: object }
+                  included: { type: array, items: { type: object } }
+  /students/{studentId}/dashboard:
+    get:
+      summary: Student dashboard (HTML scrape; ul.sections-list lists the student's classes and teachers, without section ids)
+      parameters:
+        - { name: studentId, in: path, required: true, schema: { type: integer } }
+      responses:
+        '200': { description: HTML, content: { text/html: { schema: { type: string } } } }
+  /sections/{sectionId}/feeds/photos:
+    get:
+      summary: Class section photos page (verified live; class posts only, no school-wide posts)
+      parameters:
+        - { name: sectionId, in: path, required: true, schema: { type: integer } }
+        - { name: page, in: query, schema: { type: integer } }
+      responses:
+        '200': { description: HTML, content: { text/html: { schema: { type: string } } } }
+  /sections/{sectionId}/feeds/files:
+    get:
+      summary: Class section files page (verified live)
+      parameters:
+        - { name: sectionId, in: path, required: true, schema: { type: integer } }
+        - { name: page, in: query, schema: { type: integer } }
+      responses:
+        '200': { description: HTML, content: { text/html: { schema: { type: string } } } }
+  /groups/{groupId}/feeds/photos:
+    get:
+      summary: Group photos page (verified live)
+      parameters:
+        - { name: groupId, in: path, required: true, schema: { type: integer } }
+      responses:
+        '200': { description: HTML, content: { text/html: { schema: { type: string } } } }
+  /sections/{sectionId}/class-events:
+    get:
+      summary: Class events for one section (verified live; same shape as /schools/{id}/class-events, null when empty)
+      parameters:
+        - { name: sectionId, in: path, required: true, schema: { type: integer } }
+        - { name: start, in: query, schema: { type: string } }
+        - { name: end, in: query, schema: { type: string } }
+        - { name: timeZone, in: query, schema: { type: string } }
+      responses:
+        '200': { description: JSON array or null, content: { application/json: { schema: { type: [array, 'null'] } } } }
+  /schools/{schoolId}/links:
+    get:
+      summary: Links page (HTML table tr[id=link_{id}])
+      parameters:
+        - $ref: '#/components/parameters/schoolId'
+      responses:
+        '200': { description: HTML, content: { text/html: { schema: { type: string } } } }
+  /sections/{sectionId}/links:
+    get:
+      summary: Class Links page (same template; "No links" when empty)
+      parameters:
+        - { name: sectionId, in: path, required: true, schema: { type: integer } }
+      responses:
+        '200': { description: HTML, content: { text/html: { schema: { type: string } } } }
+  /groups/{groupId}/links:
+    get:
+      summary: Group Links page (same template; "No links" when empty)
+      parameters:
+        - { name: groupId, in: path, required: true, schema: { type: integer } }
+      responses:
+        '200': { description: HTML, content: { text/html: { schema: { type: string } } } }
+  /schools/{schoolId}/attendance_plus/students/{permanentStudentUuid}:
+    get:
+      summary: Attendance Plus student page (React shell; data via POST /graphql, addressable by studentId)
+      parameters:
+        - $ref: '#/components/parameters/schoolId'
+        - { name: permanentStudentUuid, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200': { description: HTML, content: { text/html: { schema: { type: string } } } }
+  /schools/{schoolId}/secure_documents:
+    get:
+      summary: Documents (React shell; data from POST /graphql ParentSecureDocumentsView)
+      parameters:
+        - $ref: '#/components/parameters/schoolId'
+      responses:
+        '200': { description: HTML, content: { text/html: { schema: { type: string } } } }
+# GraphQL: POST /graphql operation GetGroups(institute, studentId = null) -> groupsIndex.list.categorizedGroups[].groups[] {id, name, category}.
+# With studentId it returns only that student's groups (verified live 2026-12-13). Used by MCP tool list_students.
+
+# ---- MCP server 0.4.0 notes (not HTTP endpoints) ----
+# The MCP server tags items from posts, events, sign-ups, photos, files and groups with
+#   students: [{ id: integer, name: string }]
+# joined from its roster cache (roster.json, mode 600) built from /students/{studentId}/dashboard,
+# the navigation, and GetGroups filtered by studentId. school/district -> all students; unknown -> [].
+# get_attendance reports add the same students[] shape. get_calendar_ics is not tagged (no audience in ICS).
+# MCP tool list_groups calls GetGroups without studentId (all account groups) and joins via the roster.
+# No MCP tool exposes a student/studentId filter.
+# 0.5.0: tools renamed with parentsquare_ prefix; added parentsquare_healthcheck and parentsquare_submit_login_code.
